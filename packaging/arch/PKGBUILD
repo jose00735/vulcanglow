@@ -1,0 +1,19 @@
+# Packages the binary made by build.sh; run that instead of calling makepkg directly.
+pkgname=vulcanglow
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='RGB lighting control for the ROCCAT Vulcan II Mini keyboard'
+arch=(x86_64)
+license=(GPL-2.0-or-later)
+depends=(glibc libgcc libglvnd libxkbcommon wayland libx11 libxcursor libxi)
+install=vulcanglow.install
+options=(!strip !debug)
+
+package() {
+  local root=$startdir/../..
+  install -Dm755 "$root/target/x86_64-unknown-linux-gnu/release/vulcanglow" "$pkgdir/usr/bin/vulcanglow"
+  install -Dm644 "$root/packaging/70-vulcanglow.rules" "$pkgdir/usr/lib/udev/rules.d/70-vulcanglow.rules"
+  install -Dm644 "$root/packaging/vulcanglow.desktop" "$pkgdir/usr/share/applications/vulcanglow.desktop"
+  install -Dm644 "$root/packaging/vulcanglow.service" "$pkgdir/usr/lib/systemd/user/vulcanglow.service"
+  install -Dm644 "$root/README.md" "$pkgdir/usr/share/doc/vulcanglow/README.md"
+}

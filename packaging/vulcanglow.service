@@ -1,0 +1,9 @@
+[Unit]
+Description=Keyboard lighting (vulcanglow)
+
+[Service]
+ExecStart=/usr/bin/vulcanglow run
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=vulcanglow
+Comment=Lights for the ROCCAT Vulcan II Mini
+Exec=vulcanglow
+Icon=input-keyboard
+Categories=Settings;HardwareSettings;

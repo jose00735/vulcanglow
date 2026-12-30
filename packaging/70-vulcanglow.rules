@@ -1,0 +1,7 @@
+# Lets the person at the computer control the lights of the ROCCAT Vulcan II Mini.
+# Only the lighting interfaces (1 and 3): the ones that carry normal typing stay root-only.
+ACTION=="remove", GOTO="vulcanglow_end"
+SUBSYSTEM!="hidraw", GOTO="vulcanglow_end"
+ATTRS{bInterfaceNumber}=="01|03", ENV{VULCANGLOW}="1"
+ENV{VULCANGLOW}=="1", ATTRS{idVendor}=="1e7d", ATTRS{idProduct}=="2f09", TAG+="uaccess"
+LABEL="vulcanglow_end"
